@@ -1,0 +1,859 @@
+/* ==================================================
+   GENERAL
+================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: #f7f3e8;
+    color: #333;
+}
+
+
+/* ==================================================
+   HEADER
+================================================== */
+
+header {
+    background: #8b5e34;
+    color: white;
+    text-align: center;
+    padding: 25px 15px;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 30px;
+}
+
+header p {
+    margin: 8px 0 0;
+    font-size: 16px;
+}
+
+
+/* ==================================================
+   MAIN
+================================================== */
+
+main {
+    width: 92%;
+    max-width: 1200px;
+    margin: 25px auto;
+}
+
+
+/* ==================================================
+   ADD BRAND
+================================================== */
+
+.add-brand-section {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    margin-bottom: 25px;
+}
+
+.add-brand-section h2 {
+    margin-top: 0;
+    color: #6b451f;
+}
+
+.add-brand-section form {
+    display: flex;
+    gap: 10px;
+}
+
+.add-brand-section input {
+    flex: 1;
+}
+
+
+/* ==================================================
+   INPUTS
+================================================== */
+
+input,
+select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cfcfcf;
+    border-radius: 7px;
+    font-size: 14px;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: #a77b39;
+}
+
+
+/* ==================================================
+   BUTTONS
+================================================== */
+
+button {
+    border: none;
+    border-radius: 7px;
+    padding: 10px 15px;
+    background: #8b5e34;
+    color: white;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+
+/* ==================================================
+   BRAND SECTION
+================================================== */
+
+.brand-section {
+    background: transparent;
+}
+
+.brand-section > h2 {
+    color: #6b451f;
+    margin-bottom: 18px;
+}
+
+
+/* ==================================================
+   BRAND GRID
+================================================== */
+
+.brand-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+
+/* ==================================================
+   BRAND CARD
+================================================== */
+
+.brand-card {
+    background: #fff;
+    border: 1px solid #e0d4bd;
+    border-radius: 12px;
+    padding: 18px;
+    box-shadow: 0 4px 15px rgba(80, 60, 20, 0.08);
+    position: relative;
+}
+
+.brand-header {
+    margin-bottom: 10px;
+}
+
+.brand-header h3 {
+    margin: 0;
+    color: #4f351d;
+    font-size: 20px;
+}
+
+
+/* ==================================================
+   PRICE
+================================================== */
+
+.brand-price {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #faf6ec;
+    padding: 10px 12px;
+    border-radius: 7px;
+    margin-bottom: 12px;
+}
+
+.brand-price strong {
+    color: #7a4e20;
+}
+
+
+/* ==================================================
+   OPTIONS - COMPACT 2 x 2
+================================================== */
+
+.brand-options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.brand-options button {
+    width: 100%;
+    min-height: 40px;
+}
+
+.brand-options form {
+    margin: 0;
+}
+
+.brand-options form button {
+    width: 100%;
+}
+
+
+/* ==================================================
+   DELETE
+================================================== */
+
+.delete-button {
+    background: #b84c4c;
+}
+
+
+/* ==================================================
+   BRAND FORMS
+================================================== */
+
+.brand-form {
+    margin-top: 15px;
+    padding: 16px;
+    background: #fffaf0;
+    border: 1px solid #e1cfa4;
+    border-radius: 10px;
+}
+
+.brand-form[hidden] {
+    display: none;
+}
+
+.brand-form form {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.brand-form label {
+    font-weight: bold;
+    color: #59401f;
+    margin-top: 4px;
+}
+
+.brand-form button[type="submit"] {
+    margin-top: 8px;
+}
+
+
+/* ==================================================
+   FORM TITLE
+================================================== */
+
+.form-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+.form-title-row h4 {
+    margin: 0;
+    font-size: 18px;
+    color: #60421f;
+}
+
+.close-button {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    background: #eee;
+    color: #555;
+    font-size: 16px;
+}
+
+
+/* ==================================================
+   CURRENT STOCK
+================================================== */
+
+.current-stock {
+    background: #f8f1df;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.current-stock p {
+    margin: 0;
+    font-size: 15px;
+}
+
+.current-stock strong {
+    color: #714719;
+}
+
+
+/* ==================================================
+   STOCK + HISTORY
+================================================== */
+
+.stock-history-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #f8f1df;
+    padding: 10px 12px;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.stock-history-row p {
+    margin: 0;
+}
+
+.history-button {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    background: #fff;
+    color: #6c4a20;
+    border: 1px solid #d7bd74;
+    font-size: 18px;
+}
+
+
+/* ==================================================
+   SELL CALCULATOR BUTTON
+================================================== */
+
+.sell-stock-calculator-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.sell-stock-calculator-row p {
+    margin: 0;
+}
+
+.calculator-box {
+    width: 38px;
+    height: 38px;
+    padding: 0;
+    border: 1px solid #d7bd74;
+    border-radius: 8px;
+    background: #fff;
+    color: #6c4a20;
+    cursor: pointer;
+    font-size: 19px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.calculator-box:hover {
+    background: #fff8e8;
+}
+
+
+/* ==================================================
+   HISTORY LOGIN
+================================================== */
+
+.history-login {
+    background: white;
+    border: 1px solid #d7bd74;
+    border-radius: 9px;
+    padding: 15px;
+    margin-top: 10px;
+    margin-bottom: 12px;
+}
+
+.history-login[hidden] {
+    display: none;
+}
+
+.history-login p {
+    margin-top: 0;
+    font-weight: bold;
+}
+
+.history-login-buttons {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.cancel-button {
+    background: #777;
+}
+
+.history-error {
+    color: #c62828;
+    margin: 8px 0 0;
+    font-size: 13px;
+}
+
+
+/* ==================================================
+   HISTORY CONTENT
+================================================== */
+
+.history-content {
+    width: calc(200% + 16px);
+    min-height: 450px;
+    box-sizing: border-box;
+    margin-top: 12px;
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #d7bd74;
+    border-radius: 12px;
+    box-shadow: 0 5px 18px rgba(80, 60, 20, 0.12);
+    position: relative;
+    z-index: 20;
+}
+
+.history-content[hidden] {
+    display: none;
+}
+
+.history-title-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.history-title {
+    font-size: 21px;
+    color: #60421f;
+    margin: 0;
+}
+
+.history-brand-name {
+    font-size: 17px;
+    font-weight: bold;
+    margin-bottom: 15px;
+    color: #76501f;
+}
+
+.history-row {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr 1.2fr;
+    min-height: 58px;
+    padding: 12px 18px;
+    align-items: center;
+    border-bottom: 1px solid #eadfca;
+    font-size: 16px;
+}
+
+.history-heading {
+    background: #f7efdc;
+    font-weight: bold;
+    border-radius: 7px;
+}
+
+.history-list {
+    max-height: 330px;
+    overflow-y: auto;
+}
+
+.no-history {
+    text-align: center;
+    padding: 25px;
+    color: #777;
+}
+
+.history-total {
+    padding: 17px;
+    margin-top: 12px;
+    background: #f7efdc;
+    border-radius: 8px;
+    font-size: 17px;
+}
+
+.history-total strong {
+    color: #714719;
+}
+
+.clear-history-button {
+    margin-top: 15px;
+    background: #b84c4c;
+}
+
+
+/* ==================================================
+   PAYMENT METHOD
+================================================== */
+
+.payment-method {
+    display: flex;
+    gap: 25px;
+    padding: 8px 0;
+}
+
+.payment-method label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: normal;
+}
+
+.payment-method input {
+    width: auto;
+}
+
+
+/* ==================================================
+   CALCULATOR OVERLAY
+================================================== */
+
+.calculator-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+
+.calculator-overlay[hidden] {
+    display: none;
+}
+
+
+/* ==================================================
+   CALCULATOR
+================================================== */
+
+.calculator-box-container {
+    width: 310px;
+    max-width: 90%;
+    background: white;
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.3);
+}
+
+.calculator-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.calculator-header h3 {
+    margin: 0;
+    color: #60421f;
+}
+
+.calculator-close {
+    width: 32px;
+    height: 32px;
+    padding: 0;
+    background: #eee;
+    color: #555;
+}
+
+.calculator-display {
+    width: 100%;
+    height: 55px;
+    box-sizing: border-box;
+    margin-bottom: 12px;
+    padding: 8px 12px;
+    font-size: 24px;
+    text-align: right;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    background: #f7f7f7;
+}
+
+.calculator-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+}
+
+.calculator-buttons button {
+    height: 48px;
+    padding: 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    background: #f5f5f5;
+    color: #333;
+    font-size: 18px;
+}
+
+.calculator-buttons button:hover {
+    background: #eadfc9;
+}
+
+.calculator-equal {
+    grid-row: span 2;
+    height: 104px !important;
+}
+
+
+/* ==================================================
+   MOBILE
+================================================== */
+
+@media (max-width: 800px) {
+
+    main {
+        width: 94%;
+    }
+
+    .brand-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .history-content {
+        width: 100%;
+        min-height: 400px;
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    header h1 {
+        font-size: 23px;
+    }
+
+    .add-brand-section form {
+        flex-direction: column;
+    }
+
+    .brand-options {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .history-row {
+        grid-template-columns: 1fr 1fr 1fr;
+        font-size: 13px;
+        padding: 10px;
+    }
+
+}
+/* ==================================================
+   MODERN DASHBOARD POLISH — CSS ONLY
+   Existing HTML, JavaScript, Flask routes and data stay unchanged.
+================================================== */
+:root {
+    --page-bg: #f3f6f8;
+    --surface: #ffffff;
+    --ink: #172033;
+    --muted: #687386;
+    --brand-brown: #75451f;
+    --brand-brown-dark: #593218;
+    --green: #2f854a;
+    --green-soft: #edf7ef;
+    --blue: #3678d8;
+    --red: #c74343;
+    --line: #dfe6ed;
+    --shadow-soft: 0 5px 18px rgba(25, 43, 62, .06);
+}
+
+html { scroll-behavior: smooth; }
+body {
+    background: var(--page-bg);
+    color: var(--ink);
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    line-height: 1.45;
+}
+
+header {
+    background: rgba(255,255,255,.97);
+    color: var(--brand-brown-dark);
+    text-align: left;
+    padding: 20px max(24px, calc((100vw - 1160px) / 2));
+    border-bottom: 1px solid var(--line);
+    box-shadow: 0 2px 10px rgba(20,35,50,.035);
+}
+header h1 {
+    color: var(--brand-brown-dark);
+    font-size: clamp(24px, 2.2vw, 34px);
+    font-weight: 750;
+    letter-spacing: -.6px;
+}
+header p { color: var(--muted); font-size: 15px; margin-top: 4px; }
+
+main {
+    width: min(92%, 1160px);
+    margin: 26px auto 44px;
+}
+
+.add-brand-section,
+.brand-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    box-shadow: var(--shadow-soft);
+}
+.add-brand-section {
+    padding: 22px;
+    margin-bottom: 28px;
+}
+.add-brand-section h2,
+.brand-section > h2 {
+    color: var(--ink);
+    font-size: 21px;
+    letter-spacing: -.25px;
+}
+.add-brand-section h2 { margin-bottom: 16px; }
+.add-brand-section form { align-items: center; gap: 10px; }
+.add-brand-section input { min-width: 0; }
+input, select {
+    min-height: 42px;
+    border: 1px solid #d5dee7;
+    border-radius: 9px;
+    background: #fff;
+    color: var(--ink);
+    transition: border-color .18s ease, box-shadow .18s ease;
+}
+input:focus, select:focus {
+    border-color: #9b754e;
+    box-shadow: 0 0 0 3px rgba(117,69,31,.10);
+}
+button {
+    border-radius: 9px;
+    padding: 10px 15px;
+    background: var(--brand-brown);
+    color: #fff;
+    font-weight: 650;
+    transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+}
+button:hover { opacity: 1; box-shadow: 0 4px 10px rgba(25,35,45,.12); transform: translateY(-1px); }
+button:active { transform: translateY(0); }
+
+.brand-section > h2 { margin: 0 0 16px; }
+.brand-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 16px;
+}
+.brand-card {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-content: start;
+    gap: 10px 12px;
+    padding: 17px;
+    border-radius: 15px;
+    border-color: var(--line);
+    box-shadow: 0 4px 13px rgba(25,43,62,.045);
+    min-width: 0;
+    transition: box-shadow .18s ease, border-color .18s ease, transform .18s ease;
+}
+.brand-card:hover {
+    border-color: #cbd7e1;
+    box-shadow: 0 8px 22px rgba(25,43,62,.08);
+    transform: translateY(-1px);
+}
+.brand-header { min-width: 0; margin: 0; align-self: center; }
+.brand-header h3 {
+    color: var(--ink);
+    font-size: 18px;
+    font-weight: 750;
+    overflow-wrap: anywhere;
+}
+.brand-price {
+    background: transparent;
+    padding: 0;
+    margin: 0;
+    gap: 8px;
+    justify-content: flex-end;
+    white-space: nowrap;
+}
+.brand-price span { color: var(--muted); font-size: 12px; }
+.brand-price strong { color: var(--brand-brown-dark); font-size: 16px; }
+.brand-options,
+.brand-form { grid-column: 1 / -1; }
+.brand-options { gap: 8px; margin-top: 3px; }
+.brand-options button { min-height: 40px; font-size: 13px; }
+.brand-options button[onclick*="showStockForm"] { background: var(--green); }
+.brand-options button[onclick*="pricePassword"] { background: var(--brand-brown); }
+.brand-options button[onclick*="showSellForm"] { background: var(--blue); }
+.brand-options .delete-button { background: #fff0f0; color: var(--red); border: 1px solid #ffd5d5; }
+.brand-options .delete-button:hover { background: #ffe5e5; }
+
+.brand-form {
+    background: #fbfcfd;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px;
+    min-width: 0;
+}
+.form-title-row h4, .calculator-header h3 { color: var(--brand-brown-dark); }
+.brand-form label { color: #344054; }
+.current-stock, .stock-history-row {
+    background: var(--green-soft);
+    border: 1px solid #d7ebdc;
+    border-radius: 10px;
+}
+.current-stock strong, .stock-history-row strong { color: #21683a; }
+.history-button, .calculator-box {
+    border-color: #d7e2eb;
+    color: var(--brand-brown);
+    border-radius: 9px;
+}
+.history-login, .history-content {
+    border-color: var(--line);
+    box-shadow: 0 8px 22px rgba(25,43,62,.07);
+}
+.history-heading, .history-total { background: #f5f7fa; }
+.history-row { border-bottom-color: #e7edf2; }
+.history-title, .history-brand-name, .history-total strong { color: var(--brand-brown-dark); }
+.clear-history-button { background: var(--red); }
+.cancel-button { background: #697586; }
+
+/* Keep all password overlays and their existing hidden/show logic intact. */
+.website-password-box, .price-password-box, .daily-sales-login-box,
+.calculator-box-container {
+    border: 1px solid rgba(255,255,255,.7);
+    border-radius: 16px;
+    box-shadow: 0 18px 55px rgba(15,23,42,.22);
+}
+.website-password-box h3, .price-password-box h3, .daily-sales-login-box h3 {
+    color: var(--brand-brown-dark);
+}
+
+/* The Daily Sales panel remains the same component and keeps its password flow. */
+.daily-sales-box {
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    box-shadow: 0 8px 26px rgba(25,43,62,.10);
+}
+.daily-sales-header { background: #fff; color: var(--brand-brown-dark); }
+.daily-sales-header h3 { color: var(--ink); font-weight: 750; }
+.daily-sales-content { background: #fff; }
+.daily-sales-heading { background: #f4f6f9; }
+.daily-sales-total { color: var(--brand-brown-dark); }
+
+@media (max-width: 1100px) {
+    .brand-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    header { padding-left: 4%; padding-right: 4%; }
+}
+@media (max-width: 800px) {
+    main { width: 94%; }
+    .brand-grid { grid-template-columns: 1fr; }
+    .add-brand-section form { flex-wrap: wrap; }
+    .add-brand-section input { flex: 1 1 180px; }
+}
+@media (max-width: 500px) {
+    header { padding: 18px 4%; }
+    header h1 { font-size: 23px; }
+    .add-brand-section { padding: 16px; }
+    .add-brand-section form { flex-direction: column; align-items: stretch; }
+    .add-brand-section form > * { width: 100% !important; }
+    .brand-card { padding: 15px; }
+    .brand-header h3 { font-size: 17px; }
+    .brand-price strong { font-size: 14px; }
+}

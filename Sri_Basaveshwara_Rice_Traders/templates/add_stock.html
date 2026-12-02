@@ -1,0 +1,2061 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Sri Basaveshwara Rice Traders</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        .brand-options {
+            display: none !important;
+        }
+
+        .brand-options.show {
+            display: grid !important;
+        }
+
+        /* SEARCH BRAND */
+        .search-brand-control {
+            display: inline-block;
+        }
+
+        .search-brand-input {
+            display: none;
+            width: 140px;
+            padding: 9px 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            outline: none;
+            font-size: 14px;
+            box-sizing: border-box;
+        }
+
+        .search-brand-input:focus {
+            border-color: #777;
+        }
+
+        /* PRICE PASSWORD */
+        .price-password-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.45);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+        }
+        .price-password-overlay[hidden] {
+            display: none !important;
+        }
+        .price-password-box {
+            background: white;
+            width: 320px;
+            max-width: 90%;
+            padding: 20px;
+            border-radius: 10px;
+            box-sizing: border-box;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.25);
+        }
+        .price-password-box h3 {
+            margin-top: 0;
+            text-align: center;
+        }
+        .price-password-box input {
+            width: 100%;
+            padding: 10px;
+            box-sizing: border-box;
+            margin: 8px 0 12px;
+        }
+        .price-password-buttons {
+            display: flex;
+            gap: 8px;
+        }
+        .price-password-buttons button {
+            flex: 1;
+        }
+        .forgot-password-button {
+            margin-top: 10px;
+            width: 100%;
+            background: none;
+            border: none;
+            text-decoration: underline;
+            cursor: pointer;
+        }
+        .forgot-panel {
+            display: none;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid #ddd;
+        }
+        .forgot-panel.show {
+            display: block !important;
+        }
+        .forgot-panel input {
+            width: 100%;
+            padding: 9px;
+            margin: 5px 0 8px;
+            box-sizing: border-box;
+        }
+        .forgot-panel button {
+            width: 100%;
+            margin-top: 5px;
+        }
+        .forgot-message {
+            min-height: 18px;
+            font-size: 13px;
+            margin: 6px 0;
+        }
+        .forgot-otp {
+            font-weight: bold;
+        }
+
+        .price-password-error {
+            color: #c00;
+            min-height: 20px;
+            margin: 0 0 8px;
+            font-size: 14px;
+        }
+
+        /* WEBSITE PASSWORD */
+        .website-password-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 10000;
+        }
+
+        .website-password-overlay[hidden] {
+            display: none !important;
+        }
+
+        .website-password-box {
+            background: white;
+            width: 340px;
+            max-width: 90%;
+            padding: 24px;
+            border-radius: 12px;
+            box-sizing: border-box;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.30);
+        }
+
+        .website-password-box h3 {
+            margin-top: 0;
+            text-align: center;
+        }
+
+        .website-password-box input {
+            width: 100%;
+            padding: 11px;
+            box-sizing: border-box;
+            margin: 10px 0;
+        }
+
+        .website-password-error {
+            color: #c00;
+            min-height: 20px;
+            margin: 0 0 10px;
+            font-size: 14px;
+            text-align: center;
+        }
+
+        .website-password-button {
+            width: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Sri Basaveshwara Rice Traders</h1>
+    <p>Stock Management System</p>
+</header>
+
+<main>
+
+    <!-- ================= ADD BRAND ================= -->
+
+    <section class="add-brand-section">
+
+        <h2>Add New Brand</h2>
+
+        <form method="POST" action="/">
+
+            <input
+                type="text"
+                name="brand_name"
+                placeholder="Enter Brand Name"
+                required
+            >
+
+            <button type="submit">
+                Add Brand
+            </button>
+
+            <!-- SEARCH BRAND -->
+
+            <span
+                class="search-brand-control"
+                id="search-brand-control"
+            >
+
+                <button
+                    type="button"
+                    id="search-brand-button"
+                    onclick="openBrandSearch()"
+                >
+                    🔍 Search Brand
+                </button>
+
+                <input
+                    type="text"
+                    id="brand-search-input"
+                    class="search-brand-input"
+                    placeholder="Search brand..."
+                    oninput="searchBrands()"
+                    autocomplete="off"
+                >
+
+            </span>
+
+        </form>
+
+    </section>
+
+
+    <!-- ================= BRAND LIST ================= -->
+
+    <section class="brand-section">
+
+        <h2>Rice Brands</h2>
+
+        <div class="brand-grid">
+
+            {% for brand in brands %}
+
+            <div class="brand-card">
+
+                <!-- BRAND -->
+
+                <div
+                    class="brand-header"
+                    onclick="toggleOptions('{{ brand[0] }}')"
+                    style="cursor:pointer;"
+                >
+                    <h3>
+                        {{ brand[1] }}
+                    </h3>
+                </div>
+
+
+                <!-- PRICE -->
+
+                <div class="brand-price">
+
+                    <span>
+                        Price:
+                    </span>
+
+                    <strong>
+                        ₹{{ brand[2] }}
+                    </strong>
+
+                </div>
+
+
+                <!-- STOCK / PRICE / SELL / DELETE -->
+
+                <div
+                    class="brand-options"
+                    id="options-{{ brand[0] }}"
+                >
+
+                    <button
+                        type="button"
+                        onclick="showStockForm('{{ brand[0] }}')"
+                    >
+                        📦 Stock
+                    </button>
+
+                    <button
+                        type="button"
+                        onclick="pricePassword('{{ brand[0] }}')"
+                    >
+                        💰 Price
+                    </button>
+
+                    <button
+                        type="button"
+                        onclick="showSellForm('{{ brand[0] }}')"
+                    >
+                        🛒 Sell
+                    </button>
+
+                    <form
+                        method="POST"
+                        action="/delete-brand/{{ brand[0] }}"
+                        onsubmit="return confirm(
+                            'Are you sure you want to delete this brand?'
+                        );"
+                    >
+                        <button
+                            type="submit"
+                            class="delete-button"
+                        >
+                            🗑 Delete
+                        </button>
+                    </form>
+
+                </div>
+
+
+                <!-- ================= STOCK FORM ================= -->
+
+                <div
+                    class="brand-form"
+                    id="stock-form-{{ brand[0] }}"
+                    hidden
+                >
+
+                    <div class="form-title-row">
+
+                        <h4>
+                            📦 Stock Management
+                        </h4>
+
+                        <button
+                            type="button"
+                            class="close-button"
+                            onclick="hideBrandForms('{{ brand[0] }}')"
+                        >
+                            ✕
+                        </button>
+
+                    </div>
+
+
+                    <div class="stock-history-row">
+
+                        <p>
+                            Available Bags:
+
+                            <strong>
+                                {{ brand[3] }}
+                            </strong>
+                        </p>
+
+                        <button
+                            type="button"
+                            class="history-button"
+                            onclick="openHistoryLogin('{{ brand[0] }}')"
+                            title="Selling History"
+                        >
+                            📋
+                        </button>
+
+                    </div>
+
+
+                    <!-- HISTORY LOGIN -->
+
+                    <div
+                        class="history-login"
+                        id="history-login-{{ brand[0] }}"
+                        hidden
+                    >
+
+                        <p>
+                            🔐 Enter Password
+                        </p>
+
+                        <input
+                            type="password"
+                            id="history-password-{{ brand[0] }}"
+                            placeholder="Password"
+                            onkeydown="
+                                historyPasswordKey(
+                                    event,
+                                    '{{ brand[0] }}'
+                                )
+                            "
+                        >
+
+                        <div class="history-login-buttons">
+
+                            <button
+                                type="button"
+                                onclick="unlockHistory('{{ brand[0] }}')"
+                            >
+                                Unlock
+                            </button>
+
+                            <button
+                                type="button"
+                                class="cancel-button"
+                                onclick="closeHistoryLogin('{{ brand[0] }}')"
+                            >
+                                Cancel
+                            </button>
+
+                        </div>
+
+                        <p
+                            class="history-error"
+                            id="history-error-{{ brand[0] }}"
+                        ></p>
+
+                    </div>
+
+
+                    <!-- SELLING HISTORY -->
+
+                    <div
+                        class="history-content"
+                        id="history-content-{{ brand[0] }}"
+                        hidden
+                    >
+
+                        <div class="history-title-row">
+
+                            <h4 class="history-title">
+                                📋 Selling History
+                            </h4>
+
+                            <button
+                                type="button"
+                                class="close-button"
+                                onclick="closeHistory('{{ brand[0] }}')"
+                            >
+                                ✕
+                            </button>
+
+                        </div>
+
+                        <div
+                            id="history-body-{{ brand[0] }}"
+                        ></div>
+
+                    </div>
+
+
+                    <!-- STOCK UPDATE -->
+
+                    <form
+                        method="POST"
+                        action="/update-stock/{{ brand[0] }}"
+                    >
+
+                        <label>
+                            Additional Bags
+                        </label>
+
+                        <input
+                            type="number"
+                            name="additional_bags"
+                            min="0"
+                            placeholder="Enter additional bags"
+                            required
+                        >
+
+                        <label>
+                            Updated Weight per Bag
+                        </label>
+
+                        <input
+                            type="number"
+                            name="updated_weight"
+                            min="0"
+                            step="0.01"
+                            value="{{ brand[4] }}"
+                            required
+                        >
+
+                        <button type="submit">
+                            Update Stock
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <!-- ================= PRICE FORM ================= -->
+
+                <div
+                    class="brand-form"
+                    id="price-form-{{ brand[0] }}"
+                    hidden
+                >
+
+                    <div class="form-title-row">
+
+                        <h4>
+                            💰 Update Price
+                        </h4>
+
+                        <button
+                            type="button"
+                            class="close-button"
+                            onclick="hideBrandForms('{{ brand[0] }}')"
+                        >
+                            ✕
+                        </button>
+
+                    </div>
+
+                    <form
+                        method="POST"
+                        action="/update-price/{{ brand[0] }}"
+                    >
+
+                        <label>
+                            Price
+                        </label>
+
+                        <input
+                            type="number"
+                            name="price"
+                            min="0"
+                            step="0.01"
+                            value="{{ brand[2] }}"
+                            required
+                        >
+
+                        <button type="submit">
+                            Update Price
+                        </button>
+
+                    </form>
+
+                </div>
+
+
+                <!-- ================= SELL FORM ================= -->
+
+                <div
+                    class="brand-form"
+                    id="sell-form-{{ brand[0] }}"
+                    hidden
+                >
+
+                    <div class="form-title-row">
+
+                        <h4>
+                            🛒 Sell Rice
+                        </h4>
+
+                        <button
+                            type="button"
+                            class="close-button"
+                            onclick="hideBrandForms('{{ brand[0] }}')"
+                        >
+                            ✕
+                        </button>
+
+                    </div>
+
+
+                    <!-- AVAILABLE BAGS + CALCULATOR -->
+
+                    <div class="current-stock">
+
+                        <div class="sell-stock-calculator-row">
+
+                            <p>
+                                Available Bags:
+
+                                <strong>
+                                    {{ brand[3] }}
+                                </strong>
+                            </p>
+
+                            <button
+                                type="button"
+                                class="calculator-box"
+                                onclick="openCalculator('{{ brand[0] }}')"
+                                title="Calculator"
+                            >
+                                🧮
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- SELL -->
+
+                    <form
+                        method="POST"
+                        action="/sell/{{ brand[0] }}"
+                    >
+
+                        <label>
+                            Number of Bags
+                        </label>
+
+                        <input
+                            type="number"
+                            name="quantity"
+                            min="1"
+                            max="{{ brand[3] }}"
+                            placeholder="Enter number of bags"
+                            required
+                        >
+
+                        <label>
+                            Amount ₹
+                        </label>
+
+                        <input
+                            type="number"
+                            name="amount"
+                            min="0"
+                            step="0.01"
+                            placeholder="Enter amount"
+                            required
+                        >
+
+                        <label>
+                            Payment Method
+                        </label>
+
+                        <div class="payment-method">
+
+                            <label>
+                                <input
+                                    type="radio"
+                                    name="payment_method"
+                                    value="Cash"
+                                    required
+                                >
+                                Cash
+                            </label>
+
+                            <label>
+                                <input
+                                    type="radio"
+                                    name="payment_method"
+                                    value="PhonePe"
+                                    required
+                                >
+                                PhonePe
+                            </label>
+
+                        </div>
+
+                        <button type="submit">
+                            Confirm Sale
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+</main>
+
+
+
+<!-- ================= WEBSITE PASSWORD ================= -->
+<div class="website-password-overlay" id="website-password-overlay">
+    <div class="website-password-box">
+        <h3>🔐 Website Password</h3>
+        <input type="password" id="website-password-input" placeholder="Enter website password" autocomplete="off">
+        <p class="website-password-error" id="website-password-error"></p>
+        <button type="button" class="website-password-button" onclick="verifyWebsitePassword()">Unlock Website</button>
+        <button type="button" class="forgot-password-button" onclick="toggleForgotPanel('website')">Forgot Password?</button>
+
+        <div class="forgot-panel" id="forgot-website-panel">
+            <strong>Forgot Website Password</strong>
+            <input type="text" id="forgot-website-mobile" placeholder="Registered mobile number">
+            <button type="button" onclick="sendForgotOTP('website')">Send OTP</button>
+            <p class="forgot-message" id="forgot-website-message"></p>
+
+            <div id="forgot-website-otp-area" hidden>
+                <input type="text" id="forgot-website-otp" class="forgot-otp" placeholder="Enter OTP">
+                <button type="button" onclick="verifyForgotOTP('website')">Verify OTP</button>
+            </div>
+
+            <div id="forgot-website-reset-area" hidden>
+                <input type="password" id="forgot-website-new-password" placeholder="New password">
+                <input type="password" id="forgot-website-confirm-password" placeholder="Confirm new password">
+                <button type="button" onclick="resetForgotPassword('website')">Change Password</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ================= PRICE PASSWORD ================= -->
+<div class="price-password-overlay" id="price-password-overlay" hidden>
+    <div class="price-password-box">
+        <h3>🔐 Price Password</h3>
+        <input type="password" id="price-password-input" placeholder="Enter password" autocomplete="off">
+        <p class="price-password-error" id="price-password-error"></p>
+        <div class="price-password-buttons">
+            <button type="button" onclick="verifyPricePassword()">Unlock</button>
+            <button type="button" class="cancel-button" onclick="closePricePassword()">Cancel</button>
+        </div>
+        <button type="button" class="forgot-password-button" onclick="toggleForgotPanel('price')">Forgot Password?</button>
+
+        <div class="forgot-panel" id="forgot-price-panel">
+            <strong>Forgot Price Password</strong>
+            <input type="text" id="forgot-price-mobile" placeholder="Registered mobile number">
+            <button type="button" onclick="sendForgotOTP('price')">Send OTP</button>
+            <p class="forgot-message" id="forgot-price-message"></p>
+
+            <div id="forgot-price-otp-area" hidden>
+                <input type="text" id="forgot-price-otp" class="forgot-otp" placeholder="Enter OTP">
+                <button type="button" onclick="verifyForgotOTP('price')">Verify OTP</button>
+            </div>
+
+            <div id="forgot-price-reset-area" hidden>
+                <input type="password" id="forgot-price-new-password" placeholder="New password">
+                <input type="password" id="forgot-price-confirm-password" placeholder="Confirm new password">
+                <button type="button" onclick="resetForgotPassword('price')">Change Password</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ================= CALCULATOR ================= -->
+
+<div
+    class="calculator-overlay"
+    id="calculator-overlay"
+    hidden
+>
+
+    <div class="calculator-box-container">
+
+        <div class="calculator-header">
+
+            <h3>
+                🧮 Calculator
+            </h3>
+
+            <button
+                type="button"
+                onclick="closeCalculator()"
+                class="calculator-close"
+            >
+                ✕
+            </button>
+
+        </div>
+
+        <input
+            type="text"
+            id="calculator-display"
+            class="calculator-display"
+            value="0"
+            readonly
+        >
+
+        <div class="calculator-buttons">
+
+            <button
+                type="button"
+                onclick="calculatorClear()"
+            >
+                C
+            </button>
+
+            <button
+                type="button"
+                onclick="calculatorDelete()"
+            >
+                ⌫
+            </button>
+
+            <button
+                type="button"
+                onclick="calculatorInput('/')"
+            >
+                ÷
+            </button>
+
+            <button
+                type="button"
+                onclick="calculatorInput('*')"
+            >
+                ×
+            </button>
+
+            <button
+                type="button"
+                onclick="calculatorInput('7')"
+            >
+                7
+            </button>
+
+            <button
+                type="button"
+                onclick="calculatorInput('8')"
+            >
+                8
+            </button>
+
+            <button
+                type="button"
+                onclick="calculatorInput('9')"
+            >
+                9
+            </button>
+
+            <button
+                type="button"
+                onclick="calculatorInput('-')"
+            >
+                −
+            </button>
+
+            <button
+                type="button"
+                onclick="calculatorInput('4')"
+            >
+                4
+            </button>
+
+            <button
+                type="button"
+                onclick="calculatorInput('5')"
+            >
+                5
+            </button>
+
+            <button
+                type="button"
+                onclick="calculatorInput('6')"
+            >
+                6
+            </button>
+
+            <button
+                type="button"
+                onclick="calculatorInput('+')"
+            >
+                +
+            </button>
+
+            <button
+                type="button"
+                onclick="calculatorInput('1')"
+            >
+                1
+            </button>
+
+            <button
+                type="button"
+                onclick="calculatorInput('2')"
+            >
+                2
+            </button>
+
+            <button
+                type="button"
+                onclick="calculatorInput('3')"
+            >
+                3
+            </button>
+
+            <button
+                type="button"
+                class="calculator-equal"
+                onclick="calculatorCalculate()"
+            >
+                =
+            </button>
+
+            <button
+                type="button"
+                onclick="calculatorInput('0')"
+            >
+                0
+            </button>
+
+            <button
+                type="button"
+                onclick="calculatorInput('.')"
+            >
+                .
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+
+/* ==========================================================
+   BRAND OPTIONS
+========================================================== */
+
+function toggleOptions(id) {
+
+    const options =
+        document.getElementById(
+            "options-" + id
+        );
+
+    options.classList.toggle("show");
+}
+
+
+/* ==========================================================
+   SEARCH BRAND
+========================================================== */
+
+function openBrandSearch() {
+
+    const button =
+        document.getElementById(
+            "search-brand-button"
+        );
+
+    const input =
+        document.getElementById(
+            "brand-search-input"
+        );
+
+    button.style.display = "none";
+
+    input.style.display = "inline-block";
+
+    input.focus();
+
+
+    /* PRESS ENTER → CLEAR SEARCH BOX */
+
+    input.onkeydown = function(event) {
+
+        if (event.key === "Enter") {
+
+            event.preventDefault();
+
+            input.value = "";
+
+            searchBrands();
+
+        }
+
+    };
+
+}
+
+
+function searchBrands() {
+
+    const input =
+        document.getElementById(
+            "brand-search-input"
+        );
+
+    if (!input) {
+        return;
+    }
+
+    const searchText =
+        input.value
+            .toLowerCase()
+            .trim();
+
+
+    const brandCards =
+        document.querySelectorAll(
+            ".brand-card"
+        );
+
+
+    brandCards.forEach(
+        function(card) {
+
+            const brandNameElement =
+                card.querySelector(
+                    ".brand-header h3"
+                );
+
+            if (!brandNameElement) {
+                return;
+            }
+
+
+            const brandName =
+                brandNameElement
+                    .textContent
+                    .toLowerCase()
+                    .trim();
+
+
+            if (
+                brandName.includes(
+                    searchText
+                )
+            ) {
+
+                card.style.display = "";
+
+            } else {
+
+                card.style.display = "none";
+
+            }
+
+        }
+    );
+
+}
+
+
+function closeBrandSearch() {
+
+    const button =
+        document.getElementById(
+            "search-brand-button"
+        );
+
+    const input =
+        document.getElementById(
+            "brand-search-input"
+        );
+
+
+    input.value = "";
+
+    input.style.display = "none";
+
+    button.style.display = "inline-block";
+
+
+    const brandCards =
+        document.querySelectorAll(
+            ".brand-card"
+        );
+
+
+    brandCards.forEach(
+        function(card) {
+
+            card.style.display = "";
+
+        }
+    );
+
+}
+
+
+
+/* ==========================================================
+   WEBSITE + PRICE PASSWORDS
+========================================================== */
+
+async function verifyWebsitePassword() {
+    const input = document.getElementById("website-password-input");
+    const error = document.getElementById("website-password-error");
+    const password = input.value.trim();
+
+    if (!password) {
+        error.textContent = "Please enter password.";
+        return;
+    }
+
+    try {
+        const response = await fetch("/verify-website-password", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ password: password })
+        });
+        const data = await response.json();
+
+        if (!data.success) {
+            error.textContent = data.message || "Incorrect password.";
+            input.value = "";
+            input.focus();
+            return;
+        }
+
+        document.getElementById("website-password-overlay").hidden = true;
+        input.value = "";
+        error.textContent = "";
+    } catch (err) {
+        error.textContent = "Unable to verify password.";
+    }
+}
+
+let pricePasswordBrandId = null;
+
+function pricePassword(id) {
+    pricePasswordBrandId = id;
+    const overlay = document.getElementById("price-password-overlay");
+    const input = document.getElementById("price-password-input");
+    const error = document.getElementById("price-password-error");
+
+    overlay.hidden = false;
+    input.value = "";
+    error.textContent = "";
+    resetForgotPanel("price");
+    input.focus();
+}
+
+function closePricePassword() {
+    document.getElementById("price-password-overlay").hidden = true;
+    pricePasswordBrandId = null;
+    resetForgotPanel("price");
+}
+
+async function verifyPricePassword() {
+    const input = document.getElementById("price-password-input");
+    const error = document.getElementById("price-password-error");
+    const password = input.value.trim();
+
+    if (!password) {
+        error.textContent = "Please enter password.";
+        return;
+    }
+
+    try {
+        const response = await fetch("/verify-price-password", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ password: password })
+        });
+        const data = await response.json();
+
+        if (!data.success) {
+            error.textContent = data.message || "Incorrect price password.";
+            input.value = "";
+            input.focus();
+            // IMPORTANT: Forgot Password remains visible and usable.
+            return;
+        }
+
+        const id = pricePasswordBrandId;
+        closePricePassword();
+        showPriceForm(id);
+    } catch (err) {
+        error.textContent = "Unable to verify password.";
+    }
+}
+
+function toggleForgotPanel(type) {
+    const panel = document.getElementById("forgot-" + type + "-panel");
+    if (!panel) return;
+    panel.classList.toggle("show");
+}
+
+function resetForgotPanel(type) {
+    const panel = document.getElementById("forgot-" + type + "-panel");
+    if (!panel) return;
+    panel.classList.remove("show");
+
+    const message = document.getElementById("forgot-" + type + "-message");
+    if (message) message.textContent = "";
+
+    const otpArea = document.getElementById("forgot-" + type + "-otp-area");
+    const resetArea = document.getElementById("forgot-" + type + "-reset-area");
+    if (otpArea) otpArea.hidden = true;
+    if (resetArea) resetArea.hidden = true;
+}
+
+async function sendForgotOTP(type) {
+    const mobile = document.getElementById("forgot-" + type + "-mobile").value.trim();
+    const message = document.getElementById("forgot-" + type + "-message");
+
+    if (!mobile) {
+        message.textContent = "Please enter registered mobile number.";
+        return;
+    }
+
+    try {
+        const response = await fetch(type === "website" ? "/forgot-website-password" : "/forgot-price-password", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ mobile_number: mobile, password_type: type })
+        });
+        const data = await response.json();
+
+        if (!data.success) {
+            message.textContent = data.message;
+            return;
+        }
+
+        message.textContent = "Demo OTP: " + data.otp;
+        document.getElementById("forgot-" + type + "-otp-area").hidden = false;
+    } catch (err) {
+        message.textContent = "Unable to generate OTP.";
+    }
+}
+
+async function verifyForgotOTP(type) {
+    const mobile = document.getElementById("forgot-" + type + "-mobile").value.trim();
+    const otp = document.getElementById("forgot-" + type + "-otp").value.trim();
+    const message = document.getElementById("forgot-" + type + "-message");
+
+    if (!otp) {
+        message.textContent = "Please enter OTP.";
+        return;
+    }
+
+    try {
+        const response = await fetch(type === "website" ? "/verify-website-otp" : "/verify-price-otp", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ mobile_number: mobile, otp: otp, password_type: type })
+        });
+        const data = await response.json();
+
+        if (!data.success) {
+            message.textContent = data.message;
+            return;
+        }
+
+        message.textContent = "OTP verified. Enter your new password.";
+        document.getElementById("forgot-" + type + "-reset-area").hidden = false;
+    } catch (err) {
+        message.textContent = "Unable to verify OTP.";
+    }
+}
+
+async function resetForgotPassword(type) {
+    const mobile = document.getElementById("forgot-" + type + "-mobile").value.trim();
+    const newPassword = document.getElementById("forgot-" + type + "-new-password").value;
+    const confirmPassword = document.getElementById("forgot-" + type + "-confirm-password").value;
+    const message = document.getElementById("forgot-" + type + "-message");
+
+    if (!newPassword || !confirmPassword) {
+        message.textContent = "Please enter and confirm the new password.";
+        return;
+    }
+
+    if (newPassword !== confirmPassword) {
+        message.textContent = "Passwords do not match.";
+        return;
+    }
+
+    try {
+        const response = await fetch(type === "website" ? "/reset-website-password" : "/reset-price-password", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                mobile_number: mobile,
+                new_password: newPassword,
+                password_type: type
+            })
+        });
+        const data = await response.json();
+
+        if (!data.success) {
+            message.textContent = data.message;
+            return;
+        }
+
+        message.textContent = "Password changed successfully!";
+
+        if (type === "price") {
+            setTimeout(() => {
+                document.getElementById("price-password-overlay").hidden = true;
+                resetForgotPanel("price");
+            }, 1200);
+        } else {
+            setTimeout(() => {
+                document.getElementById("website-password-overlay").hidden = true;
+                resetForgotPanel("website");
+            }, 1200);
+        }
+    } catch (err) {
+        message.textContent = "Unable to change password.";
+    }
+}
+
+document.getElementById("website-password-input").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") verifyWebsitePassword();
+});
+
+document.getElementById("price-password-input").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") verifyPricePassword();
+});
+
+/* ==========================================================
+   HIDE STOCK / PRICE / SELL FORMS
+========================================================== */
+
+function hideBrandForms(id) {
+
+    document.getElementById(
+        "stock-form-" + id
+    ).hidden = true;
+
+    document.getElementById(
+        "price-form-" + id
+    ).hidden = true;
+
+    document.getElementById(
+        "sell-form-" + id
+    ).hidden = true;
+}
+
+
+/* ==========================================================
+   SHOW STOCK
+========================================================== */
+
+function showStockForm(id) {
+
+    hideBrandForms(id);
+
+    document.getElementById(
+        "stock-form-" + id
+    ).hidden = false;
+}
+
+
+/* ==========================================================
+   SHOW PRICE
+========================================================== */
+
+function showPriceForm(id) {
+
+    hideBrandForms(id);
+
+    document.getElementById(
+        "price-form-" + id
+    ).hidden = false;
+}
+
+
+/* ==========================================================
+   SHOW SELL
+========================================================== */
+
+function showSellForm(id) {
+
+    hideBrandForms(id);
+
+    document.getElementById(
+        "sell-form-" + id
+    ).hidden = false;
+}
+
+
+/* ==========================================================
+   HISTORY
+========================================================== */
+
+function hideBrandHistory(id) {
+
+    document.getElementById(
+        "history-login-" + id
+    ).hidden = true;
+
+    document.getElementById(
+        "history-content-" + id
+    ).hidden = true;
+}
+
+
+function openHistoryLogin(id) {
+
+    hideBrandHistory(id);
+
+    document.getElementById(
+        "history-login-" + id
+    ).hidden = false;
+
+    document.getElementById(
+        "history-password-" + id
+    ).value = "";
+
+    document.getElementById(
+        "history-password-" + id
+    ).focus();
+}
+
+
+function historyPasswordKey(event, id) {
+
+    if (event.key === "Enter") {
+
+        unlockHistory(id);
+
+    }
+
+}
+
+
+function closeHistoryLogin(id) {
+
+    document.getElementById(
+        "history-login-" + id
+    ).hidden = true;
+}
+
+
+async function unlockHistory(id) {
+
+    const password =
+        document.getElementById(
+            "history-password-" + id
+        ).value;
+
+
+    const error =
+        document.getElementById(
+            "history-error-" + id
+        );
+
+    error.textContent = "";
+
+
+    try {
+
+        const response =
+            await fetch(
+                "/history/" + id,
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        password: password
+                    })
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (!data.success) {
+
+            error.textContent =
+                data.message;
+
+            return;
+
+        }
+
+
+        showHistory(id, data);
+
+    }
+
+    catch (err) {
+
+        error.textContent =
+            "Unable to load history.";
+
+    }
+
+}
+
+
+function showHistory(id, data) {
+
+    const body =
+        document.getElementById(
+            "history-body-" + id
+        );
+
+
+    let html = "";
+
+
+    html += `
+        <div class="history-brand-name">
+            ${data.brand_name}
+        </div>
+    `;
+
+
+    if (data.history.length === 0) {
+
+        html += `
+            <p class="no-history">
+                No selling history available.
+            </p>
+        `;
+
+    }
+
+    else {
+
+        html += `
+
+            <div class="history-row history-heading">
+
+                <div>
+                    Serial Range
+                </div>
+
+                <div>
+                    Amount
+                </div>
+
+                <div>
+                    Payment
+                </div>
+
+            </div>
+
+            <div class="history-list">
+        `;
+
+
+        data.history.forEach(function(item) {
+
+            let serialRange;
+
+
+            if (
+                item.serial_start ===
+                item.serial_end
+            ) {
+
+                serialRange =
+                    item.serial_start;
+
+            }
+
+            else {
+
+                serialRange =
+                    item.serial_start +
+                    " - " +
+                    item.serial_end;
+
+            }
+
+
+            html += `
+
+                <div class="history-row">
+
+                    <div>
+                        ${serialRange}
+                    </div>
+
+                    <div>
+                        ₹${Number(
+                            item.amount
+                        ).toFixed(2)}
+                    </div>
+
+                    <div>
+                        ${item.payment_method}
+                    </div>
+
+                </div>
+
+            `;
+
+        });
+
+
+        html += `
+            </div>
+        `;
+
+    }
+
+
+    html += `
+
+        <div class="history-total">
+
+            Lifetime Total:
+
+            <strong>
+                ₹${Number(
+                    data.total_amount
+                ).toFixed(2)}
+            </strong>
+
+        </div>
+
+        <button
+            type="button"
+            class="clear-history-button"
+            onclick="clearHistory('${id}')"
+        >
+            Clear Current History
+        </button>
+
+    `;
+
+
+    body.innerHTML = html;
+
+
+    document.getElementById(
+        "history-login-" + id
+    ).hidden = true;
+
+
+    document.getElementById(
+        "history-content-" + id
+    ).hidden = false;
+
+}
+
+
+function closeHistory(id) {
+
+    document.getElementById(
+        "history-content-" + id
+    ).hidden = true;
+}
+
+
+async function clearHistory(id) {
+
+    const confirmClear =
+        confirm(
+            "Are you sure you want to clear the current selling history?"
+        );
+
+
+    if (!confirmClear) {
+        return;
+    }
+
+
+    const password =
+        prompt(
+            "Enter password to clear history:"
+        );
+
+
+    if (password === null) {
+        return;
+    }
+
+
+    try {
+
+        const response =
+            await fetch(
+                "/clear-history/" + id,
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type":
+                            "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        password: password
+                    })
+                }
+            );
+
+
+        const data =
+            await response.json();
+
+
+        if (!data.success) {
+
+            alert(data.message);
+
+            return;
+
+        }
+
+
+        alert(
+            "Current selling history cleared."
+        );
+
+
+        document.getElementById(
+            "history-content-" + id
+        ).hidden = true;
+
+    }
+
+    catch (err) {
+
+        alert(
+            "Unable to clear history."
+        );
+
+    }
+
+}
+
+
+/* ==========================================================
+   INPUT FOCUS
+========================================================== */
+
+document.addEventListener(
+    "DOMContentLoaded",
+    function () {
+
+        const bagsInputs =
+            document.querySelectorAll(
+                'input[name="additional_bags"]'
+            );
+
+
+        bagsInputs.forEach(
+            function (input) {
+
+                input.addEventListener(
+                    "focus",
+                    function () {
+
+                        if (
+                            input.value === "0"
+                        ) {
+
+                            input.value = "";
+
+                        }
+
+                    }
+                );
+
+            }
+        );
+
+
+        const weightInputs =
+            document.querySelectorAll(
+                'input[name="updated_weight"]'
+            );
+
+
+        weightInputs.forEach(
+            function (input) {
+
+                input.addEventListener(
+                    "focus",
+                    function () {
+
+                        if (
+                            input.value === "0"
+                        ) {
+
+                            input.value = "";
+
+                        }
+
+                    }
+                );
+
+            }
+        );
+
+    }
+);
+
+
+/* ==========================================================
+   CALCULATOR
+========================================================== */
+
+let calculatorExpression = "";
+
+
+function openCalculator(id) {
+
+    document.getElementById(
+        "calculator-overlay"
+    ).hidden = false;
+
+
+    calculatorExpression = "";
+
+
+    document.getElementById(
+        "calculator-display"
+    ).value = "0";
+
+}
+
+
+function closeCalculator() {
+
+    document.getElementById(
+        "calculator-overlay"
+    ).hidden = true;
+
+
+    calculatorExpression = "";
+
+}
+
+
+function calculatorInput(value) {
+
+    if (
+        calculatorExpression === ""
+        &&
+        (
+            value === "+"
+            ||
+            value === "-"
+            ||
+            value === "*"
+            ||
+            value === "/"
+        )
+    ) {
+
+        return;
+
+    }
+
+
+    calculatorExpression += value;
+
+
+    document.getElementById(
+        "calculator-display"
+    ).value =
+        calculatorExpression;
+
+}
+
+
+function calculatorClear() {
+
+    calculatorExpression = "";
+
+
+    document.getElementById(
+        "calculator-display"
+    ).value = "0";
+
+}
+
+
+function calculatorDelete() {
+
+    calculatorExpression =
+        calculatorExpression.slice(
+            0,
+            -1
+        );
+
+
+    document.getElementById(
+        "calculator-display"
+    ).value =
+        calculatorExpression || "0";
+
+}
+
+
+function calculatorCalculate() {
+
+    if (
+        calculatorExpression === ""
+    ) {
+
+        return;
+
+    }
+
+
+    try {
+
+        if (
+            !/^[0-9+\-*/.() ]+$/.test(
+                calculatorExpression
+            )
+        ) {
+
+            throw new Error(
+                "Invalid expression"
+            );
+
+        }
+
+
+        const result =
+            Function(
+                '"use strict"; return (' +
+                calculatorExpression +
+                ')'
+            )();
+
+
+        if (
+            !Number.isFinite(result)
+        ) {
+
+            throw new Error(
+                "Invalid calculation"
+            );
+
+        }
+
+
+        calculatorExpression =
+            String(result);
+
+
+        document.getElementById(
+            "calculator-display"
+        ).value =
+            calculatorExpression;
+
+    }
+
+    catch (error) {
+
+        calculatorExpression = "";
+
+
+        document.getElementById(
+            "calculator-display"
+        ).value = "Error";
+
+    }
+
+}
+
+
+/* ==========================================================
+   CALCULATOR KEYBOARD
+========================================================== */
+
+document.addEventListener(
+    "keydown",
+    function (event) {
+
+        const calculator =
+            document.getElementById(
+                "calculator-overlay"
+            );
+
+
+        if (
+            calculator.hidden
+        ) {
+
+            return;
+
+        }
+
+
+        const key =
+            event.key;
+
+
+        if (
+            /^[0-9.]$/.test(key)
+            ||
+            [
+                "+",
+                "-",
+                "*",
+                "/",
+                "(",
+                ")"
+            ].includes(key)
+        ) {
+
+            calculatorInput(key);
+
+            event.preventDefault();
+
+        }
+
+        else if (
+            key === "Enter"
+            ||
+            key === "="
+        ) {
+
+            calculatorCalculate();
+
+            event.preventDefault();
+
+        }
+
+        else if (
+            key === "Backspace"
+        ) {
+
+            calculatorDelete();
+
+            event.preventDefault();
+
+        }
+
+        else if (
+            key === "Escape"
+        ) {
+
+            closeCalculator();
+
+            event.preventDefault();
+
+        }
+
+        else if (
+            key.toLowerCase() === "c"
+        ) {
+
+            calculatorClear();
+
+            event.preventDefault();
+
+        }
+
+    }
+);
+
+
+/* ==========================================================
+   CLOSE CALCULATOR OUTSIDE
+========================================================== */
+
+document.getElementById(
+    "calculator-overlay"
+).addEventListener(
+    "click",
+    function (event) {
+
+        if (
+            event.target === this
+        ) {
+
+            closeCalculator();
+
+        }
+
+    }
+);
+
+</script>
+
+</body>
+</html>
